@@ -120,5 +120,72 @@ sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img',{delay: 400
 sr.reveal('.home__social-icon',{ interval: 200}); 
 sr.reveal('.skills__data, .work__img, .contact__input',{interval: 200}); 
 
+/* Skills section reveal (infographic board) */
+sr.reveal('.sk-intro',{});
+sr.reveal('.sk-sub-title',{delay: 400});
+sr.reveal('.sk-card',{interval: 200});
+sr.reveal('.sk-comp',{interval: 200});
 
+/*===== BACK TO TOP BUTTON =====*/
+(function () {
+    var btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    var ring = btn.querySelector('.back-to-top__progress');
+    var CIRC = 131.95;
+    var showAfter = 300;
+    var ticking = false;
 
+    function update() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        btn.classList.toggle('is-visible', y > showAfter);
+        if (ring) ring.style.strokeDashoffset = String(CIRC * (1 - Math.min(y / max, 1)));
+        ticking = false;
+    }
+    function onScroll() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    /* Own eased scroll animation, so it glides on every browser/device
+       (the native smooth option is ignored by some browsers and settings) */
+    var rafId = null;
+    var cancelEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+
+    function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+    function stopScroll() {
+        if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
+        cancelEvents.forEach(function (ev) { window.removeEventListener(ev, stopScroll); });
+        document.documentElement.style.scrollBehavior = '';
+        btn.classList.remove('is-scrolling');
+    }
+    function scrollToTop() {
+        var startY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (startY <= 0) return;
+        var duration = Math.min(1400, Math.max(700, startY * 0.35));
+        var startTime = null;
+
+        stopScroll();
+        document.documentElement.style.scrollBehavior = 'auto';
+        btn.classList.add('is-scrolling');
+        cancelEvents.forEach(function (ev) { window.addEventListener(ev, stopScroll, { passive: true }); });
+
+        function step(now) {
+            if (startTime === null) startTime = now;
+            var p = Math.min((now - startTime) / duration, 1);
+            window.scrollTo(0, Math.round(startY * (1 - easeInOutCubic(p))));
+            if (p < 1) { rafId = window.requestAnimationFrame(step); }
+            else { stopScroll(); }
+        }
+        rafId = window.requestAnimationFrame(step);
+    }
+
+    btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        scrollToTop();
+    });
+})();
