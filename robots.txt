@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://munaxxe.co.zw/sitemap.xml
