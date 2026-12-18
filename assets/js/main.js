@@ -126,6 +126,9 @@ sr.reveal('.sk-sub-title',{delay: 400});
 sr.reveal('.sk-card',{interval: 200});
 sr.reveal('.sk-comp',{interval: 200});
 
+/* Services cards reveal */
+sr.reveal('.svc-card',{interval: 200});
+
 /*===== SMOOTH SCROLL (own eased animation, works on every browser/device) =====*/
 var SmoothScroll = (function () {
     var rafId = null;
