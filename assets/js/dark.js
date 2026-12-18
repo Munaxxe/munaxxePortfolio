@@ -27,6 +27,7 @@ root.style.setProperty(
       "linear-gradient(318.32deg, #c3d1e4 0%, #dde7f3 55%, #d4e0ed 100%)"
     );
     root.style.setProperty("--second-color", "black");
+    root.classList.remove("theme-dark");
     root.style.setProperty("color", "white")
     container.classList.remove("shadow-dark");
     setTimeout(() => {
@@ -39,6 +40,7 @@ root.style.setProperty(
   function setDark() {
     root.style.setProperty("--bs-dark", "black");
     root.style.setProperty("--second-color", "white");
+    root.classList.add("theme-dark");
     container.classList.remove("shadow-light");
 
     setTimeout(() => {
