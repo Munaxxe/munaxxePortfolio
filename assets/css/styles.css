@@ -1256,3 +1256,104 @@ input[type=text], select, textarea {
   object-fit: cover;
   mix-blend-mode: normal;
 }
+
+/* ===== CONTACT FORM =====*/
+.contact input[type=text]:focus,
+.contact textarea:focus {
+  outline: none;
+  border-color: #2a9fd6;
+}
+#button {
+  cursor: pointer;
+}
+#button:hover {
+  box-shadow: none;
+  background-color: #2a9fd6;
+}
+@media screen and (min-width: 768px) {
+  .contact input[type=text],
+  .contact textarea,
+  #button {
+    font-family: inherit;
+  }
+  .contact .section-title {
+    margin-bottom: var(--mb-4);
+  }
+  .contact__form {
+    width: min(100%, 46rem);
+  }
+  .contact .form-row {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .contact .form-row .col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .contact input[type=text],
+  .contact textarea {
+    margin-top: 0;
+    padding: 1rem 1.1rem;
+    font-size: var(--normal-font-size);
+    border-radius: 0.375rem;
+    transition: border-color 0.25s ease;
+  }
+  .contact .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .contact textarea {
+    min-height: 10rem;
+  }
+  #button {
+    padding: 0.9rem 1rem;
+    font-size: var(--normal-font-size);
+    border-radius: 0.375rem;
+  }
+}
+
+/* ===== BUTTONS: flat hover (no glow) =====*/
+.button {
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.button:hover,
+.button:focus-visible {
+  box-shadow: none;
+  background-color: #2a9fd6;
+  transform: translateY(-2px);
+}
+.button:active {
+  transform: translateY(0);
+}
+
+/* ===== CONTACT FORM: dark theme =====*/
+:root.theme-dark .contact input[type=text],
+:root.theme-dark .contact textarea {
+  background: var(--sk-card);
+  color: var(--sk-text);
+}
+:root.theme-dark .contact input[type=text]::placeholder,
+:root.theme-dark .contact textarea::placeholder {
+  color: #8b95a5;
+  opacity: 1;
+}
+:root.theme-dark .contact input[type=text]:focus,
+:root.theme-dark .contact textarea:focus {
+  border-color: #7fd0f5;
+}
+:root.theme-dark .contact input[type=text]:-webkit-autofill,
+:root.theme-dark .contact input[type=text]:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0f1217 inset;
+  -webkit-text-fill-color: #f2f5fa;
+  caret-color: #f2f5fa;
+}
+
+/* ===== HOME PICTURE: dark theme uses the edge-cleaned version =====*/
+.home__blob-img--dark {
+  display: none;
+}
+:root.theme-dark .home__blob-img--light {
+  display: none;
+}
+:root.theme-dark .home__blob-img--dark {
+  display: block;
+}
